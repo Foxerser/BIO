@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO FoxersF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Science+Gothic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/avatar.jpg" type="image/jpg">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: "Science Gothic", sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: #1a1a2e; 
+        }
+
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #6E52A6 58.97%, #FFA64D 101.94%);
+            overflow: hidden;
+        }
+
+        .blur-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px); 
+            opacity: 0.6;
+            animation: float-blob 8s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #ff6b6b;
+            top: -100px;
+            left: -100px;
+            animation-duration: 10s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #4ecdc4;
+            bottom: -150px;
+            right: -150px;
+            animation-duration: 12s;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #ffe66d;
+            top: 40%;
+            left: 40%;
+            animation-duration: 9s;
+            animation-delay: 4s;
+        }
+
+        @keyframes float-blob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -50px) scale(1.5); }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeDown 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .block_avatar {
+            width: 180px;
+            height: 180px;
+            background: url('img/avatar.jpg') center/cover no-repeat;
+            box-shadow: 0px 10px 60px 10px rgba(227, 150, 95, 0.5);
+            border-radius: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .block_avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 15px 80px 15px rgba(227, 150, 95, 0.7);
+        }
+
+        h1 {
+            font-size: 56px;
+            margin: 15px 0 0 0;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            margin-top: 5px;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .socials-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 100px;
+            flex: 1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        .social-card:nth-child(1) { animation-delay: 0.2s; }
+        .social-card:nth-child(2) { animation-delay: 0.3s; }
+        .social-card:nth-child(3) { animation-delay: 0.4s; }
+        .social-card:nth-child(4) { animation-delay: 0.5s; }
+
+        .social-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .social-card svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+            transition: transform 0.3s ease;
+        }
+
+        .social-card:hover svg {
+            transform: scale(1.15);
+        }
+
+        .social-card span {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            max-width: 800px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeUp 0.8s ease-out forwards;
+            animation-delay: 0.6s;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .info-card h3 {
+            margin: 0 0 15px 0;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            margin: 0;
+            line-height: 1.6;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .dot-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+            background-size: 10px 10px;
+            pointer-events: none;
+            border-radius: 30px;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 40px; }
+            .block_avatar { width: 140px; height: 140px; border-radius: 30px; }
+            .socials-row { gap: 15px; }
+            .social-card { padding: 20px 15px; min-width: 80px; border-radius: 20px; }
+            .social-card svg { width: 30px; height: 30px; }
+            .info-card { padding: 20px; border-radius: 20px; }
+        }
+        .social-card img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain; 
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animated">
+        <div class="blur-blob blob-1"></div>
+        <div class="blur-blob blob-2"></div>
+        <div class="blur-blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        
+        <div class="header">
+            <div class="block_avatar"></div>
+            <h1>Foxers</h1>
+            <div class="subtitle">Программист • Разработчик</div>
+        </div>
+
+        <div class="socials-row">
+            
+            <a href="https://t.me/FoxersP" class="social-card" style="text-decoration: none; color: white;">
+                <img src="img/telegram.png" alt="Telegram">
+                <span>Telegram</span>
+            </a>
+
+            <a href="https://gamebanana.com/members/4859425" class="social-card" style="text-decoration: none; color: white;">
+                <img src="img/gamebanana.svg" alt="Telegram">
+                <span>GameBanana</span>
+            </a>
+
+            <a href="https://discord.com/users/foxersf" class="social-card" style="text-decoration: none; color: white;">
+                <img src="img/discord.svg" alt="Telegram">
+                <span>Discord</span>
+            </a>
+
+            <a href="https://steamcommunity.com/profiles/76561199098316370" class="social-card" style="text-decoration: none; color: white;">
+                <img src="img/social.png" alt="Telegram">
+                <span>Steam</span>
+            </a>
+        </div>
+        <div class="info-row">
+            <div class="info-card" style="position: relative; overflow: hidden;">
+                <div class="dot-pattern"></div>
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-4 10h-3v3H11v-3H8v-2h3v-3h2v3h3v2z"/></svg>
+                    Проекты
+                </h3>
+                <p>Здесь будут мои активные проекты.</p>
+            </div>
+
+            <div class="info-card" style="position: relative; overflow: hidden;">
+                <div class="dot-pattern"></div>
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    Навыки
+                </h3>
+                <p>Владение языками программирования: JS, Python. Пишу сайты и Telegram ботов на заказ также занимаюсь созданием модов по Deadlock.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
